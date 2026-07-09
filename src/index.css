@@ -1,0 +1,116 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: #f0f4f8;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#root {
+  width: 100%;
+  padding: 2rem;
+}
+
+.pricing-grid {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.pricing-card {
+  background: #fff;
+  border-radius: 1.25rem;
+  padding: 2rem 1.75rem;
+  width: 300px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  border-top: 5px solid var(--theme-color, #3b82f6);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1);
+}
+
+.pricing-card .plan-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+  color: var(--theme-color, #3b82f6);
+}
+
+.pricing-card .price {
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--theme-color, #3b82f6);
+  margin-bottom: 0.25rem;
+}
+
+.pricing-card .price-sub {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+.pricing-card .features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  flex: 1;
+}
+
+.pricing-card .features li {
+  font-size: 0.95rem;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pricing-card .features li::before {
+  content: "✓";
+  font-weight: 700;
+  color: var(--theme-color, #3b82f6);
+  font-size: 1.1rem;
+}
+
+.pricing-card .btn {
+  display: block;
+  text-align: center;
+  padding: 0.8rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  color: #fff;
+  background: var(--theme-color, #3b82f6);
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.pricing-card .btn:hover {
+  opacity: 0.85;
+}
