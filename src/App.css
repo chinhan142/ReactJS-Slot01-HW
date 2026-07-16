@@ -1,0 +1,259 @@
+/* App Layout Container */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 30px 20px;
+  box-sizing: border-box;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.app-header h1 {
+  margin: 0 0 10px 0;
+  font-size: 2.2rem;
+  color: var(--text-h);
+}
+
+.subtitle {
+  color: var(--text);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Layout chia 2 cột */
+.main-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-grow: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.left-panel, .right-panel {
+  flex: 1 1 450px;
+  max-width: 100%;
+}
+
+/* Bo viền và đổ bóng cho card */
+.pomodoro-card, .panel-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* Card tài liệu kiến trúc bên cột phải */
+.doc-card {
+  text-align: left;
+}
+
+.doc-card h2 {
+  margin-top: 0;
+  color: var(--text-h);
+  font-size: 1.4rem;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 15px 0;
+}
+
+.doc-section {
+  margin-bottom: 20px;
+}
+
+.doc-section h3 {
+  font-size: 1.05rem;
+  color: var(--accent);
+  margin: 0 0 8px 0;
+}
+
+.doc-section ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.doc-section li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+/* --- Phong cách hiển thị của Pomodoro Timer --- */
+.timer-title {
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 1.6rem;
+  color: var(--text-h);
+}
+
+/* Vòng tròn hiển thị đồng hồ số */
+.timer-display {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 8px solid var(--border);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 25px auto;
+  transition: all 0.3s ease;
+  background: var(--code-bg);
+}
+
+.timer-display.running {
+  border-color: var(--accent);
+  box-shadow: 0 0 15px var(--accent-border);
+}
+
+.timer-display.finished {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.time-text {
+  font-size: 2.6rem;
+  font-weight: bold;
+  font-family: var(--mono);
+  color: var(--text-h);
+}
+
+.text-danger {
+  color: #ef4444 !important;
+}
+
+/* Thông điệp trạng thái */
+.status-message {
+  min-height: 50px;
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.status-message p {
+  margin: 0;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.msg-ready {
+  color: var(--text);
+}
+
+.msg-focus {
+  color: var(--accent);
+  animation: pulse 2s infinite;
+}
+
+.msg-pause {
+  color: #d97706;
+}
+
+.msg-alert {
+  color: #ef4444;
+  font-weight: bold !important;
+}
+
+/* Cụm nút điều khiển */
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.btn-timer {
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.btn-play {
+  background-color: #10b981;
+  color: white;
+}
+
+.btn-play:hover:not(:disabled) {
+  background-color: #059669;
+}
+
+.btn-pause {
+  background-color: #f59e0b;
+  color: white;
+}
+
+.btn-pause:hover:not(:disabled) {
+  background-color: #d97706;
+}
+
+.btn-reset {
+  background-color: #6b7280;
+  color: white;
+}
+
+.btn-reset:hover {
+  background-color: #4b5563;
+}
+
+.btn-timer:disabled {
+  background-color: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Footer chân trang */
+.app-footer {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+/* Hiệu ứng nhấp nháy chữ khi đang tập trung */
+@keyframes pulse {
+  0% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.7;
+  }
+}
+
+/* Responsive cho màn hình di động */
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .left-panel, .right-panel {
+    flex: 1 1 auto;
+  }
+}
